@@ -335,7 +335,9 @@ class Sleep-as-android:
     if json-map.contains "event":
       event-name = json-map["event"]
     if json-map.contains "value1":
-          json-map["time"] = Time.parse json-map["value1"]
+      // For most events this is the time of the alarm, in milliseconds since the
+      //   epoch, but it can also be the label of the alarm.
+      catch: json-map["time"] = Time.epoch --ms=(int.parse "$json-map["value1"]")
 
     if event-lambdas_.contains event-name:
       event-lambdas_[event-name].call json-map
